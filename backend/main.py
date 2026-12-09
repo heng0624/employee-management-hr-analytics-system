@@ -1,7 +1,20 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
-from database import engine
+
+from database import engine, Base
+
+# Import all models so SQLAlchemy registers their tables
+from models.department import Department
+from models.employee import Employee
+from models.attendance import Attendance
+from models.leave_type import LeaveType
+from models.leave_request import LeaveRequest
+from models.leave_balance import LeaveBalance
+from models.audit_log import AuditLog
+
+# Import routers
 from routers.department import router as department_router
 from routers.employee import router as employee_router
 from routers.leave_type import router as leave_type_router
@@ -15,6 +28,12 @@ from routers.auth import router as auth_router
 app = FastAPI(
     title="Employee Management & HR Analytics System"
 )
+
+# Create missing database tables
+@app.on_event("startup")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)
+
 
 # Allow requests from Next.js frontend
 app.add_middleware(
@@ -40,6 +59,7 @@ app.include_router(leave_balance_router)
 app.include_router(audit_log_router)
 app.include_router(dashboard_router)
 app.include_router(auth_router)
+
 
 @app.get("/")
 def home():
