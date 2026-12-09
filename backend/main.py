@@ -43,6 +43,8 @@ app.add_middleware(
         "http://127.0.0.1:3000",
         "http://192.168.0.7:3000",
         "http://192.168.0.194:3000",
+        "https://employee-hr-system.vercel.app",
+
     ],
     allow_credentials=True,
     allow_methods=["*"],
