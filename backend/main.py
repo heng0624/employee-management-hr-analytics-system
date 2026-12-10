@@ -2,6 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
+from contextlib import asynccontextmanager
 
 from database import engine, Base
 
@@ -30,9 +31,12 @@ app = FastAPI(
 )
 
 # Create missing database tables
-@app.on_event("startup")
-def create_database_tables():
+@asynccontextmanager
+async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 
 # Allow requests from Next.js frontend

@@ -42,3 +42,5 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
+
+employee_hr_data.sql
