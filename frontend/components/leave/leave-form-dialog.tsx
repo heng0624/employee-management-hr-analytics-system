@@ -195,6 +195,7 @@ function LeaveForm({
 
       toast.success('Leave application submitted for approval.')
 
+      window.dispatchEvent(new Event("leave-updated"))
       onSaved?.()
       onDone()
     } catch (error) {

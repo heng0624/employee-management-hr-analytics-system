@@ -260,6 +260,7 @@ export function LeaveView() {
       )
 
       await loadData()
+      window.dispatchEvent(new Event("leave-updated"))
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -288,6 +289,7 @@ export function LeaveView() {
       toast.success('Leave application cancelled successfully.')
 
       await loadData()
+      window.dispatchEvent(new Event("leave-updated"))
     } catch (error) {
       toast.error(
         error instanceof Error
